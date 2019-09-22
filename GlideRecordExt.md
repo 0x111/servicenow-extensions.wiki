@@ -27,7 +27,7 @@ This is a helper to get the display value of a field. Mostly used internally ins
 
 ***
 
-### `where: function(fieldName, comp, value)`
+### `where(fieldName, comp, value)`
 This method calls `GlideRecord.addQuery()` in the background. This is just for an easier usage, it provides no advancements yet. Right now all 3 parameters are required, this is a difference between the original `GlideRecord.addQuery()` at the moment.
 
 Example:
@@ -40,7 +40,7 @@ gr.run();
 
 ***
 
-### `equal: function(fieldName, value)`
+### `equal(fieldName, value)`
 This method calls `GlideRecord.addQuery()` in the background. This automatically assumes that the `fieldName` should equal the `value`. It is something like you would call `GlideRecord.addQuery("active", "=", true);` just shorter and more readable.
 
 Example:
