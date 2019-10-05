@@ -57,3 +57,15 @@ gr.run();
 This calls the `GlideRecord.query()` in the background. This is just simply "renaming" it, I think run symbolizes better that a query should be run against the database than the original `query`. You've seen examples of this in the previous ones, please refer to one of them on how to use this.
 
 ***
+
+### `getJSONObject(fields)`
+This method returns a json object from the fields provided in the parameter. The method will check internally if the specific fields have a distinct database value and a display value (e.g. if they are a reference field for example) then this will be also provided in a form of an object at your disposal.
+
+Example:
+```javascript
+var gr = new GlideRecordExt("incident");
+gr.equal("active", true);
+gr.run();
+var res = gr.getJSONObject(["name", "number", "short_description"]);
+// res will now hold a json object of the fields passed in the parameter
+```
