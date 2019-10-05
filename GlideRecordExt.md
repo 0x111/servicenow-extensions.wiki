@@ -66,6 +66,9 @@ Example:
 var gr = new GlideRecordExt("incident");
 gr.equal("active", true);
 gr.run();
-var res = gr.getJSONObject(["name", "number", "short_description"]);
+while(gr.next()) {
+    gr.getJSONObject(["name", "number", "short_description"]);
+}
+
 // res will now hold a json object of the fields passed in the parameter
 ```
