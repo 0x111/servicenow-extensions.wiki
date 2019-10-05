@@ -63,12 +63,12 @@ This method returns a json object from the fields provided in the parameter. The
 
 Example:
 ```javascript
+var res = {};
 var gr = new GlideRecordExt("incident");
 gr.equal("active", true);
 gr.run();
 while(gr.next()) {
-    gr.getJSONObject(["name", "number", "short_description"]);
+    res = gr.getJSONObject(["name", "number", "short_description"]);
+    // res will now hold a json object of the fields passed in the parameter
 }
-
-// res will now hold a json object of the fields passed in the parameter
 ```
